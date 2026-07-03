@@ -58977,7 +58977,10 @@
         const cleanContent = content.replace(/^['"]|['"]$/g, '');
         if (cleanContent.trim()) {
           const textOpts = getTextStyle(beforeStyle, scale, false, inheritedOpacity);
-          if (hyperlink) textOpts.hyperlink = hyperlink;
+          if (hyperlink) {
+            textOpts.hyperlink = hyperlink;
+            textOpts.underline = false;
+          }
 
           // Apply __spc_ suffix if charSpacing is defined
           if (textOpts.charSpacing !== undefined) {
@@ -59015,7 +59018,10 @@
           });
           if (segs.length) {
             const baseOpts = getTextStyle(wsStyle, scale, !isRoot, inheritedOpacity);
-            if (hyperlink) baseOpts.hyperlink = hyperlink;
+            if (hyperlink) {
+              baseOpts.hyperlink = hyperlink;
+              baseOpts.underline = false;
+            }
             if (baseOpts.charSpacing !== undefined && baseOpts.fontFace) {
               baseOpts.fontFace = `${baseOpts.fontFace}__spc_${Math.round(baseOpts.charSpacing * 100)}`;
             }
@@ -59051,7 +59057,10 @@
           else if (transform === 'capitalize') val = val.replace(/\b\w/g, (c) => c.toUpperCase());
 
           const textOpts = getTextStyle(styleToUse, scale, !isRoot, inheritedOpacity);
-          if (hyperlink) textOpts.hyperlink = hyperlink;
+          if (hyperlink) {
+            textOpts.hyperlink = hyperlink;
+            textOpts.underline = false;
+          }
 
           // Apply __spc_ suffix if charSpacing is defined
           if (textOpts.charSpacing !== undefined) {
@@ -59108,7 +59117,10 @@
         const cleanContent = content.replace(/^['"]|['"]$/g, '');
         if (cleanContent.trim()) {
           const textOpts = getTextStyle(afterStyle, scale, false, inheritedOpacity);
-          if (hyperlink) textOpts.hyperlink = hyperlink;
+          if (hyperlink) {
+            textOpts.hyperlink = hyperlink;
+            textOpts.underline = false;
+          }
 
           // Apply __spc_ suffix if charSpacing is defined
           if (textOpts.charSpacing !== undefined) {
